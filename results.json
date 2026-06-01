@@ -1,0 +1,31 @@
+{
+  "dataset_name": "water_potability",
+  "num_samples": "800",
+  "features": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "accuracy_scratch": "0.6687",
+  "accuracy_sklearn": "0.6687",
+  "selected_features": [
+    "Solids",
+    "Chloramines",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "removed_features": [
+    "Hardness",
+    "Sulfate",
+    "ph"
+  ],
+  "observations": "Scratch and sklearn GaussianNB achieve near-identical accuracy (scratch=0.6687, sklearn=0.6687) on an 800-sample stratified subset. The strongest inter-feature correlation on this subset was Solids-Sulfate (r=-0.227), below the |r|>0.3 threshold due to the reduced sample size; domain knowledge additionally suggests violations between Solids-Conductivity (dissolved-ion physics) and Chloramines-Trihalomethanes (disinfection chemistry). Removing features (Hardness, Sulfate, ph) decreased performance (delta=-0.050)."
+}
